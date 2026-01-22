@@ -2,7 +2,7 @@ import React,{useState} from 'react';
 import logo from './logo.svg';
 import './App.css';
 import {CREATE_PURCHASE_ENTRY_ACTIVE, SHOW_PURCHASE_ENTRY_ACTIVE} from '../src/utils/constants'
-import CreatePurchaseEntry from './Components/CreatePurchaseEntry';
+import CreatePurchaseEntry from './Components/CreatePurchaseEntry.jsx';
 import ShowPurchaseEntry from './Components/ShowPurchaseEntry';
 
 function App() {
