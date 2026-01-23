@@ -1,8 +1,6 @@
 import axios from "axios"
-import { SERVICE_URLS } from "../utils/constants";
+import { SERVICE_URLS, VENDOR_BASE_URL, MATERIAL_BASE_URL } from "../utils/constants";
 
-const VENDOR_BASE_URL="http://localhost:8088";
-const MATERIAL_BASE_URL="http://localhost:8087";
 
 export const fetchVendors =async()=>{
 

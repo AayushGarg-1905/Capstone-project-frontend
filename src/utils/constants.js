@@ -1,7 +1,8 @@
 export const CREATE_PURCHASE_ENTRY_ACTIVE="create-purchase-entry"
 export const SHOW_PURCHASE_ENTRY_ACTIVE="show-purchase-entry"
 
-
+export const VENDOR_BASE_URL="http://localhost:8088";
+export const MATERIAL_BASE_URL="http://localhost:8087";
 
 // private String vendorName;
 //     private String materialCategoryId;
