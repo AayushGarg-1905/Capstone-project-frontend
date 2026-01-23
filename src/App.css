@@ -6,6 +6,16 @@
   height: 40vmin;
   pointer-events: none;
 }
+.my-button {
+  border: 2px solid #8e32c5;   /* Dark purple border */
+  background-color: #f4dffe;   /* Light purple background */
+  padding: 10px 20px;          /* Spacing inside the button */
+  font-size: 16px;             /* Readable text size */
+  cursor: pointer;             /* Pointer on hover */
+  border-radius: 0;            /* Sharp corners */
+  transition: background-color 0.3s ease, color 0.3s ease;
+  margin-left: 8px;
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .App-logo {

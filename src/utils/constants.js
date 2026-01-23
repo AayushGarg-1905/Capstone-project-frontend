@@ -1,8 +1,9 @@
 export const CREATE_PURCHASE_ENTRY_ACTIVE="create-purchase-entry"
 export const SHOW_PURCHASE_ENTRY_ACTIVE="show-purchase-entry"
 
-export const VENDOR_BASE_URL="http://localhost:8088";
-export const MATERIAL_BASE_URL="http://localhost:8087";
+// export const VENDOR_BASE_URL="http://localhost:8088";
+// export const MATERIAL_BASE_URL="http://localhost:8087";
+export const IMS_BASE_URL="http://localhost:8080/InventoryManagementSystem/api/IMS"
 
 // private String vendorName;
 //     private String materialCategoryId;
@@ -29,8 +30,9 @@ export const CREATE_PURCHASE_ENTRY_INITIAL_STATE={
 }
 
 export const SERVICE_URLS={
-    "get_vendors":"vendor/controller/getVendors",
-    "get_categories":"material/controller/getMaterialCategories",
-    "getTypesByCategory":"type/controller/getTypeDetailsByCategoryId/",
-    "getUnitsByCategory":"unit/controller/getUnitsByCategoryId/"
+    "get_vendors":"vendors",
+    "get_categories":"categories",
+    "getUnits&TypesByCategory":"units-types",
+    "create_purchase":"purchase",
+    "get_reports":"reports/vendor"
 }

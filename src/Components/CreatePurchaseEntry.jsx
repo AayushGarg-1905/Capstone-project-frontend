@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
 import { useEffect } from 'react';
-import { createPurchaseEntry, fetchMaterialCategories, fetchMaterialTypesByCategory, fetchMaterialUnitsByCategory, fetchVendors } from '../services/InventoryManagementSystemAPI';
+import { createPurchaseEntry, fetchMaterialCategories, fetchMaterialTypesByCategory, fetchMaterialTypesUnitsByCategory, fetchMaterialUnitsByCategory, fetchVendors } from '../services/InventoryManagementSystemAPI';
 import { CREATE_PURCHASE_ENTRY_INITIAL_STATE } from '../utils/constants'
-import { validateQuantity, validatePurchaseAmount } from '../utils/validators';
+import { validateQuantity, validatePurchaseAmount, validatePurchaseDate } from '../utils/validators';
 import '../styles/styles.css'
 
 const CreatePurchaseEntry = () => {
@@ -15,7 +15,8 @@ const CreatePurchaseEntry = () => {
 
   const [fieldErrors, setFieldErrors] = useState({
     quantity: "",
-    purchaseAmount: ""
+    purchaseAmount: "",
+    purchaseDate:""
   });
 
   const [apiErrors, setApiErrors] = useState({
@@ -69,13 +70,14 @@ const CreatePurchaseEntry = () => {
         console.log("materialData", materialCategories);
         // const singleMaterialData = materialCategories.find((data)=>data.categoryName===formData.materialCategoryName);
         console.log("materialID: " + formData.materialCategoryId);
-        const [materialTypeData, materialUnitData] = await Promise.all([
-          fetchMaterialTypesByCategory(formData.materialCategoryId),
-          fetchMaterialUnitsByCategory(formData.materialCategoryId)
-        ]);
+        // const [materialTypeData, materialUnitData] = await Promise.all([
+        //   fetchMaterialTypesByCategory(formData.materialCategoryId),
+        //   fetchMaterialUnitsByCategory(formData.materialCategoryId)
+        // ]);
+        const responseData = await fetchMaterialTypesUnitsByCategory(formData.materialCategoryId);
 
-        setMaterialTypes(materialTypeData);
-        setMaterialUnits(materialUnitData);
+        setMaterialTypes(responseData.types);
+        setMaterialUnits(responseData.units);
 
         setFormData(prev => ({
           ...prev,
@@ -121,17 +123,26 @@ const CreatePurchaseEntry = () => {
       }));
     }
 
+    if(name==="purchaseDate"){
+      setFieldErrors(prev => ({
+        ...prev,
+        purchaseDate: validatePurchaseDate(value)
+      }));
+    }
+
   }
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     const quantityError = validateQuantity(formData.quantity);
     const amountError = validatePurchaseAmount(formData.purchaseAmount);
+    const purchaseDateError = validatePurchaseDate(formData.purchaseDate);
 
-    if (quantityError || amountError) {
+    if (quantityError || amountError || purchaseDateError) {
       setFieldErrors({
         quantity: quantityError,
-        purchaseAmount: amountError
+        purchaseAmount: amountError,
+        purchaseDate: purchaseDateError
       });
       return;
     }
@@ -290,6 +301,11 @@ const CreatePurchaseEntry = () => {
                   onChange={handleChange}
                   className="fieldWidth"
                 />
+                {fieldErrors.purchaseDate && (
+                  <div style={{ color: "red", fontSize: "12px" }}>
+                    {fieldErrors.purchaseDate}
+                  </div>
+                )}
               </td>
             </tr>
 

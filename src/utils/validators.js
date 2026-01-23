@@ -11,3 +11,20 @@ export const validatePurchaseAmount = (value) => {
     }
     return "";
   };
+
+export const validatePurchaseDate = (dateStr) => {
+    if (!dateStr) return false;
+  
+    const inputDate = new Date(dateStr);
+    const today = new Date();
+  
+    // normalize both to start of day (ignore time)
+    inputDate.setHours(0, 0, 0, 0);
+    today.setHours(0, 0, 0, 0);
+  
+    if(inputDate >= today){
+      return "";
+    }
+    return "You cannnot enter past date";
+  };
+  

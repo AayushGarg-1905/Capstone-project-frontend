@@ -84,6 +84,12 @@ table.vendor-info-table td {
 .report-table tbody tr:nth-child(even) {
   background-color: rgb(253,242,255);   /* even rows */
 }
+
+.report-search-no-records{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 /* -------------------- Create purchase page ----------------------- */
 .create-purchase-main-container {
   display: flex; 
