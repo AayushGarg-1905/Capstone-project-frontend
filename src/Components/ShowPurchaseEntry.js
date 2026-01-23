@@ -65,9 +65,9 @@ const ShowPurchaseEntry = () => {
     ])
   }
   return (
-    <div>
-      <h4>Vendor purchase report</h4>
-      <div id="report-search-input">
+    <div className="show-purchase-main-container">
+      <h4 className="show-purchase-heading">Vendor purchase report</h4>
+      <div className="report-search-input-container">
         <p> Vendor Name </p>
         <select id="vendor-name" onChange={handleSelectVendorClick}>
           <option value="">--Select Vendor--</option>
@@ -83,7 +83,7 @@ const ShowPurchaseEntry = () => {
         <button className="my-button" onClick={handleSearch}>Search</button>
       </div>
       <div>
-      <table>
+      <table className="vendor-info-table">
           <tbody>
           <tr>
             <td>Address:</td>
@@ -106,18 +106,21 @@ const ShowPurchaseEntry = () => {
 
 const ReportElement = ({reportTable}) => {
   return(
-    <div id="report-search-output">
-        <table>
+    <div className="report-search-output-container">
+        <table className="report-table">
           <thead>
-            <td>Material Category</td>
-            <td>Material Type</td>
-            <td>Brand</td>
-            <td>Quantity</td>
-            <td>Unit</td>
-            <td>Price</td>
-            <td>Balance</td>
-            <td>Purchase Date</td>
+            <tr>
+              <td>Material Category</td>
+              <td>Material Type</td>
+              <td>Brand</td>
+              <td>Quantity</td>
+              <td>Unit</td>
+              <td>Price</td>
+              <td>Balance</td>
+              <td>Purchase Date</td>
+            </tr>
           </thead>
+          <tbody>
           {reportTable.map((item, key) => {
             return (
               <tr key={key}>
@@ -132,6 +135,7 @@ const ReportElement = ({reportTable}) => {
               </tr>
             )
           })}
+          </tbody>
         </table>
       </div>
   )

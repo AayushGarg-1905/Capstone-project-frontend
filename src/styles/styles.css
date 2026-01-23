@@ -16,4 +16,111 @@
 .error {
     color:red;
 }
-  
+
+.show-purchase-main-container{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.show-purchase-main-container > *{
+width: 80%;
+min-width: 400px;
+}
+
+.show-purchase-heading, .create-purchase-heading {
+  background-color: rgb(245,223,255);
+  border: 2px solid rgb(180,153,218);
+  padding: 8px;
+}
+
+
+.report-search-input-container{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+
+.report-search-input-container p {
+  white-space: nowrap;
+}
+
+.report-search-input-container input, 
+.report-search-input-container button, 
+.report-search-input-container select { 
+  height: 40px; /* set a fixed height */ 
+  padding: 0 12px; /* adjust horizontal padding */ 
+  box-sizing: border-box; 
+}
+
+table.vendor-info-table {
+  table-layout: fixed;  
+  /* width: 90%;
+  margin: 0% 10% 0% 10%;           */
+}
+
+table.vendor-info-table td {
+  width: 150px;          /* fixed width for each cell */
+  text-align: center;    /* optional: center text */
+  overflow: hidden;      /* prevents overflow */
+}
+
+.report-table {
+ width: 100%;
+}
+.report-table thead td {
+  background-color: rgb(244,176,255);   /* header color */
+  font-weight: bold;
+  color: white;
+  white-space: nowrap;
+}
+
+.report-table tbody tr:nth-child(odd) {
+  background-color: rgb(247,228,255);   /* odd rows */
+}
+
+.report-table tbody tr:nth-child(even) {
+  background-color: rgb(253,242,255);   /* even rows */
+}
+/* -------------------- Create purchase page ----------------------- */
+.create-purchase-main-container {
+  display: flex; 
+  justify-content: center; 
+  align-items: center;
+  flex-direction: column;
+  min-width: 400px;
+}
+
+.create-purchase-main-container > * {
+  width: 80%;
+}
+
+.create-purchase-form {
+   display: flex; 
+   justify-content: center;
+   align-items: center;
+   flex-direction: column;
+   width: 100%;
+}
+
+.create-purchase-table {
+  width: 50%;
+  margin: 0 auto;
+}
+.create-purchase-table > tbody {
+  /* width: 60%; */
+
+}
+
+.create-purchase-table > tbody > tr > td > *{
+  padding: 2px 2px;
+  height: 24px;
+}
+
+.submitBtn {
+  width: 50%;
+  background-color:"purple";
+  color:"white";
+}

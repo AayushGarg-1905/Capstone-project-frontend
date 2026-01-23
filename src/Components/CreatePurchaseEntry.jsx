@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { createPurchaseEntry, fetchMaterialCategories, fetchMaterialTypesByCategory, fetchMaterialUnitsByCategory, fetchVendors } from '../services/InventoryManagementSystemAPI';
 import { CREATE_PURCHASE_ENTRY_INITIAL_STATE } from '../utils/constants'
 import { validateQuantity, validatePurchaseAmount } from '../utils/validators';
+import '../styles/styles.css'
 
 const CreatePurchaseEntry = () => {
 
@@ -156,16 +157,16 @@ const CreatePurchaseEntry = () => {
 
   }
   return (
-    <div style={{ ... styles.mainContainer }}>
-      <form onSubmit={handleSubmit} style={{... styles.form}}>
-        <h2>Materials Purchase Entry</h2>
+    <div className='create-purchase-main-container'>
+      <h4 className='create-purchase-heading'>Materials Purchase Entry</h4>
+      <form onSubmit={handleSubmit} clasName="create-purchase-form">
 
-        <table>
+        <table className="create-purchase-table">
           <tbody>
             <tr>
               <td>Vendor Name</td>
               <td>
-                <select name="vendorName" value={formData.vendorName} onChange={handleChange} style={{... styles.fieldWidth}}>
+                <select name="vendorName" value={formData.vendorName} onChange={handleChange} className="fieldWidth">
                   <option value="">Select Vendor</option>
                   {vendors.map(v => (
                     <option key={v.vendorId} value={v.vendorName}>{v.vendorName}</option>
@@ -182,7 +183,7 @@ const CreatePurchaseEntry = () => {
             <tr>
               <td>Material Category</td>
               <td>
-                <select name="materialCategoryId" value={formData.materialCategoryId} onChange={handleChange} style={{... styles.fieldWidth}}>
+                <select name="materialCategoryId" value={formData.materialCategoryId} onChange={handleChange} className="fieldWidth">
                   <option value="">Select Category</option>
                   {materialCategories.map(c => (
                     <option key={c.categoryId} value={c.categoryId}>{c.categoryName}</option>
@@ -199,7 +200,7 @@ const CreatePurchaseEntry = () => {
             <tr>
               <td>Material Type</td>
               <td>
-                <select name="materialTypeId" value={formData.materialTypeId} onChange={handleChange} style={{... styles.fieldWidth}}>
+                <select name="materialTypeId" value={formData.materialTypeId} onChange={handleChange} className="fieldWidth">
                   <option value="">Select Type</option>
                   {materialTypes.map(t => (
                     <option key={t.typeId} value={t.typeId}>{t.typeName}</option>
@@ -216,7 +217,7 @@ const CreatePurchaseEntry = () => {
             <tr>
               <td>Unit</td>
               <td>
-                <select name="unitId" value={formData.unitId} onChange={handleChange} style={{... styles.fieldWidth}}>
+                <select name="unitId" value={formData.unitId} onChange={handleChange} className="fieldWidth">
                   <option value="">Select Unit</option>
                   {materialUnits.map(u => (
                     <option key={u.unitId} value={u.unitId}>{u.unitName}</option>
@@ -238,7 +239,7 @@ const CreatePurchaseEntry = () => {
                   name="brandName"
                   value={formData.brandName}
                   onChange={handleChange}
-                  style={{... styles.fieldWidth}}
+                  className="fieldWidth"
                 />
               </td>
             </tr>
@@ -251,7 +252,7 @@ const CreatePurchaseEntry = () => {
                   name="quantity"
                   value={formData.quantity}
                   onChange={handleChange}
-                  style={{... styles.fieldWidth}}
+                  className="fieldWidth"
                 />
                 {fieldErrors.quantity && (
                   <div style={{ color: "red", fontSize: "12px" }}>
@@ -269,7 +270,7 @@ const CreatePurchaseEntry = () => {
                   name="purchaseAmount"
                   value={formData.purchaseAmount}
                   onChange={handleChange}
-                  style={{... styles.fieldWidth}}
+                  className="fieldWidth"
                 />
                 {fieldErrors.purchaseAmount && (
                   <div style={{ color: "red", fontSize: "12px" }}>
@@ -287,14 +288,14 @@ const CreatePurchaseEntry = () => {
                   name="purchaseDate"
                   value={formData.purchaseDate}
                   onChange={handleChange}
-                  style={{... styles.fieldWidth}}
+                  className="fieldWidth"
                 />
               </td>
             </tr>
 
             <tr>
               <td colSpan="2" align="center">
-                <button type="submit" style={{... styles.submitBtn}}>Submit</button>
+                <button type="submit" className="my-button submitBtn">Submit</button>
                 {submitError && (
                   <div style={{ color: "red", fontSize: "12px" }}>
                     {submitError}
@@ -311,26 +312,3 @@ const CreatePurchaseEntry = () => {
 }
 
 export default CreatePurchaseEntry;
-
-const styles = {
-
-"mainContainer":{
-  "display": "flex", 
-  "justifyContent": "center", 
-  "alignItems": 'center'
-},
-"form":{
-  "width": "50%",
-   "display": "flex", 
-   "justifyContent": "center", 
-   "flexDirection": "column"
-},
-"fieldWidth":{
-  "width":"50%"
-},
-"submitBtn":{
-  "width":"50%",
-  "background-color":"purple",
-  "color":"white"
-}
-}
